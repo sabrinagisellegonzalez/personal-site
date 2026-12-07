@@ -1,17 +1,17 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ProjectGallery } from "@/components/project-gallery";
-import { featuredProjects } from "@/lib/projects";
 import { ProfileFlip } from "@/components/profile-flip";
 import { TitleScatter } from "@/components/title-scatter";
-import { branding } from "@/lib/self";
+import { getBranding, getProjects } from "@/lib/content";
 import { ExploreMoreArrows } from "@/components/custom/explore-more-arrows";
 import { ScrollToSection } from "@/components/custom/scroll-to-section";
 import { LinkedinIcon } from "@/components/icons/linkedin";
 import { InstagramIcon } from "@/components/icons/instagram";
 import { ContactSection } from "@/components/contact-section";
 
-export default function Home() {
+export default async function Home() {
+  const [branding, featuredProjects] = await Promise.all([getBranding(), getProjects()]);
   return (
     <div className="flex min-h-screen items-center justify-center font-sans">
       <main className="flex min-h-screen w-full max-w-5xl flex-col items-center justify-center py-32 px-8 md:px-16 gap-4">

@@ -1,9 +1,10 @@
 import { ProfileFlip } from "@/components/profile-flip";
 import { Button } from "@/components/ui/button";
-import { branding } from "@/lib/self";
+import { getBranding } from "@/lib/content";
 import Link from "next/link";
 
-export default function ConnectPage() {
+export default async function ConnectPage() {
+  const branding = await getBranding();
   return (
     <div className="flex min-h-screen items-center justify-center font-sans">
         <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center py-32 px-8 md:px-16 gap-4">

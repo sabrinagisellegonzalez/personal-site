@@ -4,3 +4,12 @@ export const branding = {
     linkedInUrl: "https://www.linkedin.com/in/sabrina-giselle-gonzalez/",
     instagramUrl: "https://www.instagram.com/sabrinagiselletheatre/",
 };
+
+// Used until Sanity has a resume uploaded. `updated` is YYYY-MM-DD.
+export const resume = {
+    pdfUrl: "/resume/resume.pdf",
+    imageUrl: "/resume/resume.jpg",
+    width: 1700,
+    height: 2200,
+    updated: "2026-08-01",
+};

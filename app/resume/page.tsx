@@ -1,8 +1,15 @@
 import Image from "next/image"
 import { Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { getResume } from "@/lib/content"
+import { MONTH_NAMES } from "@/types/project"
 
-export default function ResumePage() {
+const FILENAME = "Sabrina-Giselle-Gonzalez-Resume.pdf"
+
+export default async function ResumePage() {
+  const resume = await getResume()
+  const [year, month] = resume.updated.split("-")
+  const isLocal = resume.pdfUrl.startsWith("/")
   return (
     <div className="flex min-h-screen items-center justify-center font-sans">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center py-32 px-8 md:px-16 gap-6">
@@ -10,16 +17,16 @@ export default function ResumePage() {
           Resume
         </h1>
         <p className="text-sm text-muted-foreground starting:opacity-0 opacity-1000 duration-500 delay-700 transition-opacity">
-          Updated August 2026
+          Updated {MONTH_NAMES[Number(month) - 1]} {year}
         </p>
 
         <div className="mt-6 w-full max-w-2xl starting:opacity-0 opacity-1000 duration-500 delay-[900ms] transition-opacity">
           <div className="overflow-hidden rounded-lg border border-primary/30 shadow-glow-card">
             <Image
-              src="/resume/resume.jpg"
+              src={resume.imageUrl}
               alt="Sabrina Giselle Gonzalez resume preview"
-              width={1700}
-              height={2200}
+              width={resume.width}
+              height={resume.height}
               className="w-full h-auto"
               priority
             />
@@ -27,7 +34,11 @@ export default function ResumePage() {
 
           <div className="mt-8 flex justify-center">
             <Button asChild variant="leaf" size="xl" className="font-display uppercase text-xl">
-              <a href="/resume/resume.pdf" download="Sabrina-Giselle-Gonzalez-Resume.pdf">
+              {/* cross-origin links ignore `download`, so Sanity's ?dl= sets the filename instead */}
+              <a
+                href={isLocal ? resume.pdfUrl : `${resume.pdfUrl}?dl=${FILENAME}`}
+                download={FILENAME}
+              >
                 <Download size={24} />
                 Download PDF
               </a>
